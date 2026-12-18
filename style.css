@@ -1,0 +1,398 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+  --pink: #f7dce7;
+  --rose: #b94f78;
+  --deep: #71354f;
+  --cream: #fffafc;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--deep);
+  font-family: 'DM Sans', sans-serif;
+  background: radial-gradient(circle at 20% 10%, #fff8fb, #fceaf1 38%, #f5d7e3);
+  overflow-x: hidden;
+}
+
+.journey {
+  min-height: calc(100vh - 45px);
+  display: grid;
+  place-items: center;
+  padding: 28px 16px;
+}
+
+.screen {
+  display: none;
+  width: min(760px, 100%);
+  animation: appear .7s ease both;
+}
+
+.screen.active {
+  display: block;
+}
+
+h1 {
+  font: 600 clamp(2rem, 6vw, 3.5rem)/1.15 'Playfair Display', serif;
+  margin: 10px 0 16px;
+  color: #873d5c;
+}
+
+p {
+  line-height: 1.7;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  font-size: .72rem;
+  font-weight: 700;
+  color: #b66b88;
+}
+
+.soft {
+  color: #95677a;
+}
+
+.glass-card {
+  background: #fffafce8;
+  border: 1px solid white;
+  box-shadow: 0 22px 70px #9d58751c;
+  border-radius: 28px;
+  padding: clamp(25px, 6vw, 55px);
+  text-align: center;
+  backdrop-filter: blur(12px);
+}
+
+/* CURTAINS */
+
+.curtain-stage {
+  min-height: 75vh;
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 28px;
+  background: linear-gradient(135deg, #f8e7ee, #fff9fb);
+  box-shadow: 0 22px 70px #9d58751c;
+}
+
+.curtain {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  bottom: 0;
+  width: 51%;
+  background: repeating-linear-gradient(
+    90deg,
+    #a83f68 0 14px,
+    #bd5b7e 14px 29px,
+    #96385f 29px 43px
+  );
+  box-shadow: inset 0 0 30px #5b183b55;
+  transition: transform 1.5s cubic-bezier(.7, 0, .2, 1);
+}
+
+.curtain.left {
+  left: 0;
+}
+
+.curtain.right {
+  right: 0;
+}
+
+.curtain-content {
+  padding: 35px 20px;
+  text-align: center;
+  opacity: 0;
+  transform: scale(.96);
+  transition: opacity .8s .6s, transform .8s .6s;
+}
+
+.curtain-stage.open .left {
+  transform: translateX(-100%);
+}
+
+.curtain-stage.open .right {
+  transform: translateX(100%);
+}
+
+.curtain-stage.open .curtain-content {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* BUTTONS */
+
+button {
+  font: 600 1rem 'DM Sans', sans-serif;
+  border: 0;
+  border-radius: 999px;
+  padding: 14px 24px;
+  cursor: pointer;
+  transition: transform .2s, box-shadow .2s;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px #9d587533;
+}
+
+.primary {
+  background: linear-gradient(135deg, #c45d83, #a9416b);
+  color: white;
+}
+
+.secondary,
+.next {
+  background: #f6e3eb;
+  color: #954564;
+  border: 1px solid #efd0dd;
+}
+
+.button-row {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 24px 0 8px;
+}
+
+.reply {
+  min-height: 32px;
+  font-weight: 600;
+  color: #a7436d;
+}
+
+.hidden {
+  display: none;
+}
+
+/* QUESTION */
+
+.heart {
+  font-size: 3.5rem;
+  color: #c65d83;
+  animation: pulse 1.5s infinite;
+}
+
+/* CAKE */
+
+.cake-wrap {
+  height: 190px;
+  position: relative;
+  width: 240px;
+  margin: 28px auto 20px;
+}
+
+.cake {
+  position: absolute;
+  bottom: 28px;
+  left: 35px;
+  width: 170px;
+  height: 90px;
+  border-radius: 12px 12px 18px 18px;
+  background: linear-gradient(
+    #f5a9c2 0 22%,
+    #fff0f5 22% 32%,
+    #e985a8 32% 100%
+  );
+  box-shadow: inset 0 -9px #d96e95;
+}
+
+.cake:before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 0;
+  width: 100%;
+  height: 22px;
+  border-radius: 50%;
+  background: #fff0f5;
+  border-bottom: 5px dotted #e58ba9;
+}
+
+.cake-top {
+  position: absolute;
+  z-index: 2;
+  bottom: 110px;
+  left: 35px;
+  width: 170px;
+  height: 25px;
+  border-radius: 50%;
+  background: #ffeaf1;
+}
+
+.cake-plate {
+  position: absolute;
+  bottom: 17px;
+  left: 20px;
+  width: 200px;
+  height: 17px;
+  border-radius: 50%;
+  background: #d9a9ba;
+}
+
+.candle {
+  position: absolute;
+  z-index: 3;
+  bottom: 130px;
+  left: 116px;
+  width: 9px;
+  height: 34px;
+  background: repeating-linear-gradient(
+    45deg, #fff 0 5px, #e98eae 5px 9px
+  );
+}
+
+.flame {
+  position: absolute;
+  z-index: 4;
+  bottom: 164px;
+  left: 115px;
+  width: 12px;
+  height: 18px;
+  background: #ffc85e;
+  border-radius: 60% 40% 60% 40%;
+  transform: rotate(45deg);
+  box-shadow: 0 0 22px #ffbb45;
+  animation: flicker .6s infinite alternate;
+}
+
+/* LETTER */
+
+.letter-card {
+  max-width: 680px;
+  margin: auto;
+}
+
+.envelope {
+  font-size: 3rem;
+}
+
+.letter {
+  text-align: left;
+  background: #fff5f8;
+  border: 1px solid #f2d9e3;
+  border-radius: 18px;
+  padding: 22px 25px;
+  margin: 24px 0;
+  color: #795063;
+}
+
+.signature {
+  font-family: 'Playfair Display', serif;
+  color: #a34469;
+  font-size: 1.1rem;
+}
+
+/* COUNTDOWN */
+
+.countdown {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin: 30px 0;
+}
+
+.countdown div {
+  background: #fff0f5;
+  border: 1px solid #f1d5e0;
+  border-radius: 18px;
+  padding: 18px 8px;
+}
+
+.countdown strong {
+  display: block;
+  font: 700 clamp(1.6rem, 5vw, 2.6rem) 'Playfair Display', serif;
+  color: #a9436d;
+  font-variant-numeric: tabular-nums;
+}
+
+.countdown span {
+  font-size: .78rem;
+  color: #9d7182;
+}
+
+.final-line {
+  line-height: 1.9;
+  color: #89566d;
+}
+
+/* MUSIC */
+
+.music-toggle {
+  position: fixed;
+  right: 14px;
+  top: 14px;
+  background: #fffaf0d9;
+  color: #96506b;
+  border: 1px solid #f0d6e0;
+  padding: 10px 15px;
+  font-size: .8rem;
+  z-index: 5;
+}
+
+footer {
+  text-align: center;
+  padding: 10px 12px 18px;
+  color: #a8798d;
+  font-size: .78rem;
+}
+
+/* ANIMATIONS */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes pulse {
+  50% {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes flicker {
+  to {
+    transform: rotate(38deg) scale(.88);
+    opacity: .8;
+  }
+}
+
+/* MOBILE */
+
+@media(max-width: 480px) {
+  .countdown {
+    gap: 6px;
+  }
+
+  .countdown div {
+    padding: 14px 3px;
+  }
+
+  .countdown span {
+    font-size: .68rem;
+  }
+
+  .music-toggle {
+    top: 8px;
+    right: 8px;
+  }
+
+  .curtain-stage {
+    min-height: 78vh;
+  }
+}
