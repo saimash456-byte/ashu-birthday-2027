@@ -1,0 +1,170 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8dce7">
+  <title>A Little Surprise for Ashu ❤️</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="journey">
+
+  <!-- CURTAIN SCREEN -->
+  <section class="screen active" id="curtain-screen">
+    <div class="curtain-stage">
+      <div class="curtain left"></div>
+      <div class="curtain right"></div>
+
+      <div class="curtain-content">
+        <p class="eyebrow">A little surprise, made with love</p>
+        <h1>Something is waiting<br>for you, Ashu…</h1>
+        <p class="soft">A tiny moment, just for you. 💗</p>
+        <button class="primary" id="open-curtain">
+          Open the curtains ✨
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUESTION SCREEN -->
+  <section class="screen" id="question-screen">
+    <div class="glass-card">
+      <div class="heart">♡</div>
+      <p class="eyebrow">Before we go any further…</p>
+      <h1>Do you know<br>what's coming? 👀</h1>
+      <p class="soft">Be honest, Ashu!</p>
+
+      <div class="button-row">
+        <button class="primary" id="yes-button">Yes ❤️</button>
+        <button class="secondary" id="no-button">No 🙈</button>
+      </div>
+
+      <p class="reply" id="answer-message"></p>
+
+      <button class="next hidden" id="question-next">
+        Okay, let's go →
+      </button>
+    </div>
+  </section>
+
+  <!-- CAKE SCREEN -->
+  <section class="screen" id="cake-screen">
+    <div class="glass-card">
+      <p class="eyebrow">A little celebration before the big day</p>
+      <h1>Advance Birthday Cake! 🎂</h1>
+      <p class="soft">
+        Because someone as special as you deserves more than one celebration.
+      </p>
+
+      <div class="cake-wrap">
+        <div class="flame"></div>
+        <div class="candle"></div>
+        <div class="cake-top"></div>
+        <div class="cake"></div>
+        <div class="cake-plate"></div>
+      </div>
+
+      <p class="soft">Make a wish, Ashu. ✨</p>
+
+      <button class="primary" id="cake-next">
+        See your wishes 💌
+      </button>
+    </div>
+  </section>
+
+  <!-- LETTER SCREEN -->
+  <section class="screen" id="wishes-screen">
+    <div class="glass-card letter-card">
+      <div class="envelope">💌</div>
+
+      <p class="eyebrow">A little note from me to you</p>
+      <h1>For Ashu, with love ❤️</h1>
+
+      <div class="letter">
+        <p>Dear Ashu,</p>
+
+        <p>
+          Your special day is still a little way away, but I didn't want
+          to wait until then to remind you how much happiness you deserve.
+        </p>
+
+        <p>
+          May the year ahead bring you peaceful days, beautiful surprises,
+          endless reasons to smile, and the courage to achieve every dream
+          close to your heart.
+        </p>
+
+        <p>
+          Keep shining in your own beautiful way. I hope life is always
+          gentle with you, and that your smile never runs out of reasons.
+        </p>
+
+        <p class="signature">
+          A very happy advance birthday! 🌷<br>
+          With lots of love.
+        </p>
+      </div>
+
+      <button class="primary" id="wishes-next">
+        One last thing… ⏳
+      </button>
+    </div>
+  </section>
+
+  <!-- COUNTDOWN SCREEN -->
+  <section class="screen" id="countdown-screen">
+    <div class="glass-card">
+      <p class="eyebrow">The day we're waiting for</p>
+      <h1>19 February 2027</h1>
+
+      <p class="soft">
+        The countdown to your special day, Ashu. ❤️
+      </p>
+
+      <div class="countdown">
+        <div>
+          <strong id="days">--</strong>
+          <span>Days</span>
+        </div>
+
+        <div>
+          <strong id="hours">--</strong>
+          <span>Hours</span>
+        </div>
+
+        <div>
+          <strong id="minutes">--</strong>
+          <span>Minutes</span>
+        </div>
+
+        <div>
+          <strong id="seconds">--</strong>
+          <span>Seconds</span>
+        </div>
+      </div>
+
+      <p class="final-line">
+        Until then, here's a little reminder:<br>
+        you deserve all the beautiful things in this world. 🌹
+      </p>
+
+      <button class="secondary" id="restart">
+        Replay the surprise ↺
+      </button>
+    </div>
+  </section>
+
+</main>
+
+<button class="music-toggle" id="music-toggle">
+  ♫ Music: Off
+</button>
+
+<footer>Made with love, just for Ashu ♡</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
